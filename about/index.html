@@ -12,41 +12,53 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<svg width="0" height="0" class="defs" aria-hidden="true">
-  <symbol id="ticket" viewBox="0 0 48 32"><path d="M2 2h44v8.5a5.5 5.5 0 0 0 0 11V30H2v-8.500a5.500 5.500 0 0 0 0-11z" fill="var(--main)" stroke="var(--edge)" stroke-width="2.500" stroke-linejoin="round"/><path d="M17 8v16" stroke="var(--on-main)" stroke-width="2" stroke-dasharray="3 3"/></symbol>
-</svg>
-
   <header class="hero">
     <div class="wrap">
       <h1>延長の申請は、<br>1日1回送るだけ</h1>
-      <p class="lead">いまは、延長したいときに電話がつながるまで何度もかけ直すことがあります。これからは、アプリから1日1回だけ申請し、お父さんはLINEのボタンで答えます。30分返事がなければ、その日は延長なしで終わりです。</p>
-      <div class="lanes">
-        <section class="lane" aria-labelledby="lane-now">
-          <h2 id="lane-now">いま</h2>
-          <ol class="flow">
-            <li>もっと使いたくなる</li>
-            <li>お父さんに電話する</li>
-            <li class="wait">つながるまで、何度もかけ直す</li>
-            <li>理由を話してOKをもらう</li>
-            <li class="goal">延長</li>
-          </ol>
-        </section>
-        <section class="lane next" aria-labelledby="lane-next">
-          <h2 id="lane-next">これから</h2>
-          <ol class="flow">
-            <li>もっと使いたくなる</li>
-            <li>アプリから1回だけ申請する</li>
-            <li>お父さんがLINEのボタンで答える</li>
-            <li class="ok"><svg class="tk" aria-hidden="true"><use href="#ticket"/></svg>OKなら1時間のびる</li>
-          </ol>
-          <p class="side-note">30分返事がなければ、今日は延長なし。また明日、1回申請できます。</p>
-        </section>
-      </div>
-      <p><a class="btn" href="../app/">試作品をさわってみる</a></p>
+      <p class="lead">いまは、延長したいときに電話がつながるまで何度もかけ直すことがあります。これからは、アプリから1日1回だけ申請し、お父さんは公式LINEのボタンで答えます。</p>
+      <p class="hero-links"><a class="btn" href="#h-flow">流れを図で見る</a><a class="text-link" href="../app/">試作品をさわってみる</a></p>
     </div>
   </header>
 
   <main>
+    <section class="band" aria-labelledby="h-flow">
+      <div class="wrap">
+        <h2 id="h-flow">申請してから、延長されるまで</h2>
+        <p class="body">本人がするのは、最初の申請だけです。そのあとはお父さんの番で、時間を足すのも返事をするのもお父さんです。</p>
+        <div class="chart">
+          <p class="lane-name lane-me"><strong>本人</strong></p>
+          <p class="lane-name lane-dad"><strong>お父さん</strong></p>
+          <ol class="steps">
+            <li class="st1"><strong>申請する</strong><span>アプリから1日1回</span></li>
+            <li class="st2"><strong>申請が届く</strong><span>公式LINEで見て決める</span></li>
+            <li class="st3"><strong>1時間足す</strong><span>ファミリーリンクで操作</span></li>
+            <li class="st4"><strong>OKを押す</strong><span>公式LINEの「足したのでOK」</span></li>
+            <li class="st5"><strong>1時間<wbr>のびる</strong><span>アプリにもOKと出る</span></li>
+          </ol>
+          <div class="no-ok">
+            <p><strong>今日は<wbr>延長なし</strong></p>
+            <p>「今日はなし」が押されたとき、または30分返事がないとき。次の日にまた申請できます。</p>
+          </div>
+        </div>
+        <p class="body after"><strong>時間を足すのが先、OKを押すのがあとです。</strong>逆にすると、アプリにはOKと出たのにスマホが使えない、ということが起きるためです。</p>
+      </div>
+    </section>
+
+    <section class="band tint" aria-labelledby="h-change">
+      <div class="wrap">
+        <h2 id="h-change">いまと変わること</h2>
+        <table class="roles compare">
+          <thead><tr><th>くらべること</th><th>いま</th><th>これから</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">頼み方</th><td data-h="いま">つながるまで、何度も電話する</td><td data-h="これから">アプリから1回送る。送ったあとは、その日のボタンがロックされる</td></tr>
+            <tr><th scope="row">答え方</th><td data-h="いま">電話に出て、理由を聞いて決める</td><td data-h="これから">電話に出られないときも、LINEを見てボタンで答える</td></tr>
+            <tr><th scope="row">待つ時間</th><td data-h="いま">いつ答えが出るかわからない</td><td data-h="これから">長くても30分で決まる</td></tr>
+          </tbody>
+        </table>
+        <p class="body after"><strong>変わらないこと：</strong>時間を管理するのはお父さんです。先生はファミリーリンクに入らず、カードにもパスワードにも触れません。</p>
+      </div>
+    </section>
+
     <section class="band" aria-labelledby="h-stage">
       <div class="wrap">
         <h2 id="h-stage">1週間の時間は、3つの段階で決める</h2>
@@ -65,7 +77,7 @@
             <li class="s-extra">
               <h3>延長の申請</h3>
               <p class="stage-num">1回<b>1</b>時間まで、週<b>5</b>回まで</p>
-              <p>申請できるのは1日1回。お父さんがOKしたら延長します。</p>
+              <p>申請できるのは1日1回。回数が減るのは、OKが出たときだけです。</p>
             </li>
             <li class="s-special">
               <h3>特別なお願い</h3>
@@ -73,23 +85,6 @@
               <p>1時間では足りない日や、5回を使い切った週に送ります。決めるのはお父さんです。</p>
             </li>
           </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="band tint" aria-labelledby="h-once">
-      <div class="wrap">
-        <h2 id="h-once">何度も頼まなくていい形にする</h2>
-        <p class="body">申請を送ると、アプリのボタンはその日のあいだロックされます。返事を待つ時間にも終わりがあるので、いつ答えが出るかが先にわかります。</p>
-        <div class="once">
-          <div class="once-step"><p class="once-t">申請する</p><p>1日1回。送り直しはできません。</p></div>
-          <div class="once-step once-wait"><p class="once-t">返事を待つ</p><p>長くて30分。もう届いているので、電話はいりません。</p></div>
-          <ul class="once-ends">
-            <li class="e-ok"><strong>OK</strong><span>1時間のびる</span></li>
-            <li><strong>今日はなし</strong><span>その日は終わり</span></li>
-            <li><strong>返事がない</strong><span>30分で、その日は終わり</span></li>
-          </ul>
-          <p class="once-next">どの場合も、次の日になればまた1回申請できます（週5回まで）。回数が減るのは、OKが出たときだけです。</p>
         </div>
       </div>
     </section>
@@ -163,19 +158,6 @@
             <tr><th scope="row">1週間</th><td data-h="1日の時間">曜日ごとに設定</td><td data-h="合計">45時間</td></tr>
           </tbody>
         </table>
-        <p class="body after">OKのとき、お父さんは先にファミリーリンクで時間を足し、そのあとLINEの「足したのでOK」を押します。押した時点で、本人の画面にOKが出ます。</p>
-      </div>
-    </section>
-
-    <section class="band" aria-labelledby="h-why">
-      <div class="wrap">
-        <h2 id="h-why">この形にした理由</h2>
-        <dl class="why">
-          <div><dt>何度も頼まなくてよい</dt><dd>1回送れば、お父さんに届きます。つながるまでかけ直す必要がなくなります。</dd></div>
-          <div><dt>いつ答えが出るかわかる</dt><dd>長くても30分で決まります。返事がなければ延長なし、と先に決めてあるので、待ち続けることがありません。</dd></div>
-          <div><dt>電話に出られないときも答えられる</dt><dd>お父さんはLINEのボタンを押すだけです。都合のよいときに文章を読んで決められます。</dd></div>
-          <div><dt>管理するのはお父さんのまま</dt><dd>先生はファミリーリンクに入りません。カードにもパスワードにも触れません。</dd></div>
-        </dl>
       </div>
     </section>
 

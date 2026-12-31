@@ -40,8 +40,6 @@ h1 { font-size: clamp(1.9rem, 1.2rem + 3.2vw, 3.5rem); max-width: 17em; }
 h2 { font-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.1rem); }
 h3 { font-size: 1.2rem; }
 strong { font-weight: 900; }
-.defs { position: absolute; }
-.tk { display: block; width: 48px; height: 32px; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 .body { max-width: 40em; margin-top: 12px; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
@@ -57,23 +55,51 @@ strong { font-weight: 900; }
 .hero { background: var(--ground); color: var(--on-ground); padding: clamp(40px, 7vw, 84px) 0 clamp(40px, 6vw, 72px); }
 .hero :focus-visible { outline-color: var(--on-ground); }
 .lead { max-width: 38em; margin-top: 18px; font-size: 1.06rem; }
-.lanes { display: grid; gap: 16px; margin: 32px 0 28px; }
-.lane { background: var(--surface); color: var(--ink); border: var(--line); border-radius: 14px; padding: 18px; }
-.lane h2 { font-size: 1.2rem; margin-bottom: 12px; }
-.flow { display: grid; gap: 22px; }
-.flow li {
-  position: relative; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 14px;
-  border: 1.5px solid var(--edge); border-radius: 8px; background: var(--surface); font-weight: 700; line-height: 1.5;
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; }
+.text-link { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 900; text-underline-offset: 5px; }
+
+/* 申請から延長までの流れ図。スマホは縦、広い画面は横に進む */
+.chart {
+  --gap: 30px; --stroke: 2.5px;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 20px repeat(5, 1fr);
+  gap: var(--gap); margin-top: 28px;
 }
-.flow li + li::before {
-  content: ""; position: absolute; left: 26px; top: -17px; width: 9px; height: 9px;
-  border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
-}
-.flow .wait { min-height: 128px; border-style: dashed; background: var(--hatch), var(--surface-2); }
-.flow .ok { background: var(--ok); color: var(--ok-ink); }
-.flow .tk { flex: none; width: 42px; height: 28px; }
-.flow .goal { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-.side-note { margin-top: 14px; }
+.steps { display: contents; }
+.chart strong { word-break: keep-all; }
+.lane-name { padding: 10px 8px; border-radius: 14px; text-align: center; font-size: 1.12rem; }
+.lane-me { grid-area: 1 / 1 / -1 / 2; background: var(--surface-2); }
+.lane-dad { grid-area: 1 / 2 / -1 / 3; background: var(--talk); }
+.lane-name { margin: 0 -10px; }
+.lane-name strong { display: block; min-height: 28px; }
+.steps li, .no-ok { position: relative; padding: 12px 10px; border: var(--line); border-radius: 10px; background: var(--surface); line-height: 1.5; }
+.steps li { display: flex; flex-direction: column; justify-content: center; counter-increment: step; }
+.steps { counter-reset: step; }
+.steps strong { font-size: 1.06rem; word-break: auto-phrase; }
+.steps strong::before { content: counter(step) ". "; font-family: var(--font-num); }
+.steps span, .no-ok p + p { font-size: 0.875rem; word-break: auto-phrase; }
+.st1 { grid-area: 2 / 1; }
+.st2 { grid-area: 3 / 2; }
+.st3 { grid-area: 4 / 2; }
+.st4 { grid-area: 5 / 2; }
+.st5 { grid-area: 6 / 1; }
+.steps .st1 { background: var(--main); color: var(--on-main); }
+.steps .st5 { background: var(--ok); color: var(--ok-ink); }
+.no-ok { grid-area: 3 / 1 / 5 / 2; display: flex; flex-direction: column; justify-content: center; border-style: dashed; }
+.steps li::before, .no-ok::before { content: ""; position: absolute; border: 0 solid var(--ink); }
+.steps li::after, .no-ok::after { content: ""; position: absolute; width: 10px; height: 10px; border: solid var(--ink); border-width: 0 var(--stroke) var(--stroke) 0; }
+.steps .st1::before, .steps .st1::after { content: none; }
+.st2::before { left: calc(-1 * var(--gap)); bottom: 100%; width: calc(50% + var(--gap)); height: calc(50% + var(--gap)); }
+.steps .st2::before { border-width: var(--stroke) var(--stroke) 0 0; }
+.st3::before, .st4::before { left: 50%; bottom: 100%; height: var(--gap); transform: translateX(-100%); }
+.steps .st3::before, .steps .st4::before { border-width: 0 var(--stroke) 0 0; }
+.st2::after, .st3::after, .st4::after { top: -15px; left: calc(50% - 6px); transform: rotate(45deg); }
+.st5::before { left: 100%; bottom: 50%; width: calc(50% + var(--gap) + 4px); height: calc(50% + var(--gap)); }
+.steps .st5::before { border-width: 0 var(--stroke) var(--stroke) 0; }
+.st5::after { right: -15px; top: calc(50% - 6px); transform: rotate(135deg); }
+.no-ok::before { left: 100%; top: calc((100% - var(--gap)) / 4); width: var(--gap); }
+.no-ok::before { border-top: var(--stroke) dashed var(--ink); }
+.no-ok::after { right: -15px; top: calc((100% - var(--gap)) / 4 - 4px); transform: rotate(135deg); }
+.after { margin-top: 24px; }
 
 /* 節 */
 .band { padding: clamp(48px, 7vw, 88px) 0; }
@@ -96,16 +122,6 @@ strong { font-weight: 900; }
 .s-special h3::before { background: var(--hatch), var(--surface); }
 .stage-num { margin: 4px 0; font-size: 1.12rem; font-weight: 900; }
 .stage-num b { padding: 0 .1em; font-family: var(--font-num); font-size: 2.2em; line-height: 1.1; }
-
-/* 1日1回の流れ */
-.once { display: grid; gap: 14px; margin-top: 28px; }
-.once-step { padding: 18px 20px; border: var(--line); border-radius: 14px; background: var(--surface); }
-.once-wait { border-style: dashed; }
-.once-t { margin-bottom: 4px; font-size: 1.2rem; font-weight: 900; }
-.once-ends { display: grid; gap: 8px; }
-.once-ends li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 14px; padding: 12px 16px; border: 1.5px solid var(--edge); border-radius: 8px; background: var(--surface); }
-.once-ends .e-ok { background: var(--ok); color: var(--ok-ink); }
-.once-next { max-width: 42em; margin-top: 4px; }
 
 /* 場面 */
 .scene { display: grid; gap: 18px; padding: 28px 0; }
@@ -130,18 +146,12 @@ strong { font-weight: 900; }
 .meal { background: var(--surface-2); }
 .swap-arrow { width: 64px; height: 28px; }
 
-/* 理由 */
-.why { margin-top: 20px; display: grid; gap: 24px 48px; }
-.why dt { font-weight: 900; font-size: 1.12rem; line-height: 1.5; }
-.why dd { margin-top: 4px; }
-
 /* 役割 */
 .roles { width: 100%; margin-top: 20px; border-collapse: collapse; text-align: left; }
 .roles thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .roles tbody tr { display: block; padding: 16px 0; border-top: 1px solid var(--edge); }
 .roles tbody th { display: block; font-weight: 900; font-size: 1.12rem; }
 .roles td { display: block; padding: 6px 0 0; }
-.roles + .after { margin-top: 24px; }
 .roles td::before { content: attr(data-h); display: block; font-size: 0.875rem; font-weight: 700; color: var(--ink-soft); }
 
 /* できないこと・準備 */
@@ -169,11 +179,8 @@ strong { font-weight: 900; }
 
 @media (min-width: 760px) {
   .stages { grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
-  .once { grid-template-columns: 1fr 1.2fr 1.6fr; }
-  .once-next { grid-column: 1 / -1; }
   .scene { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px; padding: 40px 0; }
   .talks { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .why { grid-template-columns: 1fr 1fr; }
   .roles thead { position: static; width: auto; height: auto; clip-path: none; }
   .roles tbody tr { display: table-row; }
   .roles th, .roles tbody th, .roles td { display: table-cell; padding: 16px 20px 16px 0; vertical-align: top; border-top: 1px solid var(--edge); }
@@ -184,26 +191,30 @@ strong { font-weight: 900; }
   .two { grid-template-columns: 1fr 1fr; gap: 64px; }
 }
 
-/* 流れ図は、1枠に語が収まる幅になってから横に並べる */
+/* 流れ図を横向きにする。段は上が本人、下がお父さん */
 @media (min-width: 960px) {
-  .lane { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 20px 22px; }
-  .lane h2 { margin: 0; font-size: 1.35rem; }
-  .side-note { grid-column: 2; }
-  .flow { display: flex; gap: 22px; }
-  .flow li { flex: 1 1 0; min-width: 0; min-height: 96px; padding: 10px 6px; justify-content: center; text-align: center; word-break: auto-phrase; text-wrap: balance; }
-  .flow .wait { flex-grow: 1.8; min-height: 96px; }
-  .flow .ok { flex-direction: column; gap: 4px; }
-  .next .flow { padding-right: 8%; }
-  .flow li + li::before { left: -20px; top: calc(50% - 5px); transform: rotate(-45deg); }
+  .chart { grid-template-columns: 5em repeat(5, 1fr); grid-template-rows: 1fr 1fr; gap: 44px 30px; padding: 16px 0; }
+  .lane-name { display: flex; align-items: center; margin: -16px 0; padding: 16px; text-align: left; }
+  .lane-me { grid-area: 1 / 1 / 2 / -1; }
+  .lane-dad { grid-area: 2 / 1 / 3 / -1; }
+  .steps li, .no-ok { min-height: 116px; }
+  .st1 { grid-area: 1 / 2; }
+  .st2 { grid-area: 2 / 3; }
+  .st3 { grid-area: 2 / 4; }
+  .st4 { grid-area: 2 / 5; }
+  .st5 { grid-area: 1 / 6; }
+  .no-ok { grid-area: 1 / 3 / 2 / 5; padding: 12px 16px; }
+  .st2::before { left: auto; right: 100%; bottom: 50%; width: calc(50% + 30px); height: calc(50% + 44px); }
+  .steps .st2::before { border-width: 0 0 var(--stroke) var(--stroke); }
+  .st3::before, .st4::before { left: auto; right: 100%; bottom: 50%; width: 30px; height: 0; transform: none; }
+  .steps .st3::before, .steps .st4::before { border-width: 0 0 var(--stroke) 0; }
+  .st2::after, .st3::after, .st4::after { left: -15px; top: calc(50% - 6px); transform: rotate(-45deg); }
+  .st5::before { left: -30px; bottom: auto; top: 100%; width: calc(50% + 30px); height: calc(50% + 44px); }
+  .st5::after { right: auto; left: calc(50% - 6px); top: auto; bottom: -15px; transform: rotate(225deg); }
+  .no-ok::before { left: calc((100% - 30px) / 4); top: 100%; width: 0; height: 44px; border-top: 0; border-left: var(--stroke) dashed var(--ink); }
+  .no-ok::after { right: auto; left: calc((100% - 30px) / 4 - 4px); top: auto; bottom: -15px; transform: rotate(225deg); }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .next .flow li { animation: arrive 500ms var(--ease) backwards; }
-  .next .flow li:nth-child(2) { animation-delay: 250ms; }
-  .next .flow li:nth-child(3) { animation-delay: 500ms; }
-  .next .flow li:nth-child(4) { animation-delay: 750ms; }
-}
 @media (prefers-reduced-motion: reduce) {
   .btn, .qa summary::after { transition: none; }
 }
-@keyframes arrive { from { opacity: 0; transform: translateX(-12px); } }
