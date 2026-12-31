@@ -1,59 +1,49 @@
 /*
- * 画面とお父さんのLINEに出す言葉。状態から文を作るだけで、画面には触れない。
+ * 画面とLINEに出す文章。数字は条件（rules）から組み立てるので、条件を変えると文も変わる。
  */
 (() => {
   const R = globalThis.InviteRules ?? require('./rules.js');
-  const { clock, span } = R;
 
-  const range = ({ start, end }) => `${clock(start)}〜${clock(end)}`;
+  const REASON_TEXT = {
+    count: (rules) => `今週の${rules.perWeek}回を使い切った`,
+    day: () => '今日の1回はもう使った',
+    length: (rules) => `1回${R.span(rules.minutes)}より長い`,
+  };
 
-  /** お父さんに聞くことになった理由。 */
-  const reasonLines = ({ reasons, isPastLatest }, rules) => [
-    reasons.includes('count') && `今週の${rules.perWeek}回を使い切った`,
-    reasons.includes('day') && '今日は2回目',
-    reasons.includes('length') && `約束の${span(rules.minutes)}より長い`,
-    reasons.includes('time') && `始まりが約束の${clock(rules.latest)}を過ぎる`,
-    isPastLatest && !reasons.includes('time') && `終わりが約束の${clock(rules.latest)}を過ぎる`,
-  ].filter(Boolean);
-
-  const noticeMessage = (m) => ({
-    title: 'お知らせ',
-    lines: [
-      `急な誘いで、${range(m)}に使います。`,
-      '約束の条件の中なので、返事はいりません。',
-      m.didWithdraw && 'さきほどのお願いは取り下げました。',
-      `今週はあと${m.left}回です。`,
-    ].filter(Boolean),
-  });
-
-  const cancelMessage = (m) => ({
-    title: '取り消し',
-    lines: ['さきほどの1回は、押しまちがいなので取り消しました。', `今週はあと${m.left}回です。`],
-  });
-
-  const askMessage = (m, rules) => ({
-    title: 'お願い',
-    lines: [
-      `${range(m)}に使いたいそうです。`,
-      `聞いた理由：${reasonLines(m, rules).join('、')}`,
-      m.needsFamilyLink && 'OKのときは、ファミリーリンクで時間を足してください。',
-      `${clock(m.at + R.REPLY_LIMIT)}までに返事がなければ、今日はなしになります。`,
-    ].filter(Boolean),
-  });
-
-  const BUILDERS = { notice: noticeMessage, cancel: cancelMessage, ask: askMessage };
-  const fatherMessage = (message, rules) => BUILDERS[message.kind](message, rules);
-
-  const RESULTS = Object.freeze({
+  const RESULT_TEXT = {
     waiting: '返事を待っています',
     ok: 'OKと返事しました',
-    no: '今日はなしと返事しました',
-    expired: '返事がないまま時間が過ぎたので、今日はなしになりました',
-    withdrawn: '取り下げになりました。返事はいりません',
-  });
-  const requestResult = (status) => RESULTS[status] ?? '';
+    no: '「今日はなし」と返事しました',
+    expired: '時間内に返事がなく、今日は延長なしになりました',
+  };
 
-  const api = { range, reasonLines, fatherMessage, requestResult };
+  const reasonLines = ({ reasons = [] }, rules) => reasons.map((name) => REASON_TEXT[name](rules));
+
+  const headLines = (request, rules) => {
+    const first = `${R.span(request.minutes)}のばしたいそうです。`;
+    if (request.kind === 'normal') {
+      return [first, `今週${request.nth}回目です（週${rules.perWeek}回まで）。`];
+    }
+    return [
+      first,
+      `理由：${request.note}`,
+      `約束をこえるところ：${reasonLines(request, rules).join('、')}`,
+    ];
+  };
+
+  /** お父さんのLINEに届く文。title は見出し、lines は1行ずつの本文。 */
+  const fatherMessage = (request, rules) => ({
+    title: request.kind === 'normal' ? '延長の申請' : '特別なお願い',
+    lines: [
+      ...headLines(request, rules),
+      `OKのときは、先にファミリーリンクで${R.span(request.minutes)}を足してから、下の「足したのでOK」を押してください。`,
+      `${R.clock(request.at + rules.wait)}までに返事がなければ、今日は延長なしになります。`,
+    ],
+  });
+
+  const requestResult = (status) => RESULT_TEXT[status] ?? '';
+
+  const api = { reasonLines, fatherMessage, requestResult };
   globalThis.InviteTexts = api;
   if (typeof module !== 'undefined') module.exports = api;
 })();

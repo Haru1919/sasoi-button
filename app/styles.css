@@ -15,6 +15,7 @@
   --ok: #e2f3e4;
   --ok-ink: #14502a;
   --talk: #cfe0f2;
+  --error: #b3261e;
   --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
   --font-num: "Barlow Semi Condensed", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
   --line: 2px solid var(--edge);
@@ -30,6 +31,7 @@
     --blue: #9dbdff; --on-blue: #14203a;
     --ok: #203c2a; --ok-ink: #bfe8c9;
     --talk: #2a3645;
+    --error: #ffb4ab;
   }
 }
 :root[data-theme="dark"] {
@@ -41,6 +43,7 @@
   --blue: #9dbdff; --on-blue: #14203a;
   --ok: #203c2a; --ok-ink: #bfe8c9;
   --talk: #2a3645;
+  --error: #ffb4ab;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -121,7 +124,7 @@ body[data-tab="son"] .father, body[data-tab="father"] .son { display: none; }
 .stock { padding: 8px 0 14px; }
 .stock-count { font-weight: 700; }
 .stock-num { padding: 0 6px; font-size: 44px; line-height: 1.1; }
-.stock-tickets { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.stock-tickets { display: flex; gap: 6px; margin: 4px 0 8px; }
 .ticket { flex: 0 1 60px; min-width: 0; height: auto; aspect-ratio: 48 / 32; }
 .ticket path { fill: var(--main); stroke: var(--edge); stroke-width: 2; }
 .ticket .ticket-perf { fill: none; stroke: var(--on-main); stroke-dasharray: 3 3; }
@@ -134,7 +137,6 @@ fieldset { min-width: 0; margin: 14px 0 0; padding: 0; border: 0; }
 legend { padding: 0; font-size: 14px; font-weight: 700; }
 .chips { display: grid; gap: 8px; }
 .chips legend { margin-bottom: 6px; }
-.chips-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .chips-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .chip { position: relative; display: block; cursor: pointer; }
 .chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -145,15 +147,19 @@ legend { padding: 0; font-size: 14px; font-weight: 700; }
 .chip input:focus-visible + .chip-face { outline: 3px solid var(--blue); outline-offset: 3px; }
 
 .preview { margin-top: 16px; font-size: 30px; line-height: 1.2; text-align: center; }
-.preview + .small { text-align: center; }
 .why { margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); font-size: 15px; }
 .why ul { margin: 4px 0 8px 1.2em; list-style: disc; font-weight: 700; }
 .form > .small:last-of-type { margin-top: 10px; }
+.reason { margin-top: 14px; }
+.reason label { display: block; margin-bottom: 6px; font-weight: 700; }
+.reason textarea { display: block; width: 100%; min-height: 84px; padding: 10px 12px; border: var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.6; resize: vertical; }
+.reason textarea[aria-invalid="true"] { border-color: var(--error); }
+.error { margin-top: 6px; color: var(--error); font-size: 15px; font-weight: 700; }
 .push { width: 100%; min-height: 68px; margin-top: 14px; border-width: 3px; border-radius: 16px; background: var(--main); color: var(--on-main); font-size: 21px; font-weight: 900; }
 .push:hover { background: color-mix(in srgb, var(--main) 86%, #fff); }
 .push-ask { background: var(--blue); color: var(--on-blue); }
 .push-ask:hover { background: color-mix(in srgb, var(--blue) 86%, #fff); }
-.push:disabled { background: var(--surface-2); color: var(--ink); font-size: 18px; }
+.push:disabled { background: var(--surface-2); color: var(--ink); font-size: 18px; opacity: 1; }
 
 .result { margin-bottom: 14px; padding: 16px; border-radius: 16px; background: var(--surface-2); }
 .result h3 { font-size: 19px; line-height: 1.4; }
@@ -161,12 +167,9 @@ legend { padding: 0; font-size: 14px; font-weight: 700; }
 .result-ok h3 { font-size: 34px; line-height: 1.1; }
 .result-until { font-size: 20px; font-weight: 900; }
 .result-until .num { padding-right: 4px; font-size: 62px; line-height: 1.05; }
-.result-rest { font-size: 18px; font-weight: 700; }
-.result-ok ul { margin: 12px 0 0; padding-top: 10px; border-top: 2px dashed currentColor; font-size: 15px; font-weight: 700; }
 .plain { width: 100%; margin-top: 12px; border: 0; background: transparent; color: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 .result-ok .plain:hover { background: rgb(0 0 0 / 8%); }
 .result h3:focus { outline: none; }
-.done { margin-bottom: 14px; padding: 10px 14px; border-radius: 10px; background: var(--ok); color: var(--ok-ink); font-size: 15px; font-weight: 700; }
 
 .meal { margin-top: 16px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
 .meal summary { padding: 12px 0; font-weight: 700; cursor: pointer; }

@@ -5,30 +5,27 @@
   const R = globalThis.InviteRules;
   const V = globalThis.InviteViews;
   const LAST_MINUTE = 23 * 60 + 50;
-  const FIRST_CHOICE = Object.freeze({ delay: 0, minutes: 60 });
-  const PAST_START = 18 * 60;
-  const PAST_DAYS = ['月', '水', '木', '金', '土'];
+  const PAST_DAYS = ['月', '火', '水', '木', '金', '土'];
   const $ = (id) => document.getElementById(id);
 
-  const pastUse = (rules) => (day) => {
-    const end = Math.min(PAST_START + rules.minutes, rules.latest);
-    return { day, start: PAST_START, end, minutes: end - PAST_START, via: 'ticket' };
-  };
+  const past = (rules, days) => ({
+    ...R.initialState(), rules, used: days.length,
+    log: days.map((day) => ({ day, minutes: rules.minutes, kind: 'normal' })),
+  });
+  const firstScene = (rules) => past(rules, ['火', '水'].slice(0, rules.perWeek - 1));
 
   const SCENES = {
-    early: (rules) => ({ ...R.initialState(), rules }),
-    late: (rules) => ({ ...R.initialState(), now: 20 * 60 + 30, used: 1, log: ['火'].map(pastUse(rules)), rules }),
-    empty: (rules) => ({
-      ...R.initialState(), day: '日', used: rules.perWeek, rules,
-      log: PAST_DAYS.slice(0, rules.perWeek).map(pastUse(rules)),
-    }),
+    first: firstScene,
+    sent: (rules) => R.advance(R.ask(firstScene(rules), { minutes: rules.minutes }), 10),
+    empty: (rules) => ({ ...past(rules, PAST_DAYS.slice(0, rules.perWeek)), day: '日' }),
   };
 
   const openScene = (scene, rules, tab) => ({
-    scene, tab, choice: FIRST_CHOICE, seen: 0, freshId: null, state: SCENES[scene](rules),
+    scene, tab, minutes: rules.minutes, reason: '', hasError: false, isMoreOpen: false,
+    seen: 0, freshId: null, state: SCENES[scene](rules),
   });
 
-  let model = openScene('early', { ...R.DEFAULT_RULES }, 'son');
+  let model = openScene('first', { ...R.DEFAULT_RULES }, 'son');
 
   const drawBench = () => {
     const { state, scene, tab, seen } = model;
@@ -39,7 +36,7 @@
     });
     document.querySelectorAll('[data-tab-to]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tabTo === tab)));
     document.body.dataset.tab = tab;
-    const unread = state.messages.length - seen;
+    const unread = state.requests.length - seen;
     $('unread').hidden = unread <= 0;
     $('unread').textContent = unread > 0 ? String(unread) : '';
     $('unread').setAttribute('aria-label', `未読${unread}件`);
@@ -61,8 +58,8 @@
 
   const update = (patch, { focusKey, message } = {}) => {
     const next = { ...model, ...patch };
-    const count = next.state.messages.length;
-    const hasNew = count > model.state.messages.length;
+    const count = next.state.requests.length;
+    const hasNew = count > model.state.requests.length;
     model = {
       ...next,
       freshId: hasNew ? count : null,
@@ -72,14 +69,21 @@
     if (message) say(message);
   };
 
+  const sendRequest = () => {
+    const state = R.ask(model.state, { minutes: model.minutes, note: model.reason });
+    if (state === model.state) {
+      update({ hasError: true }, { focusKey: 'reason', message: '理由を書くと送れます。' });
+      return;
+    }
+    update({ state, reason: '', hasError: false, isMoreOpen: false },
+      { focusKey: 'result', message: 'お父さんに届きました。返事を待ちます。' });
+  };
+
   const actions = {
-    choose: (part) => update({ choice: { ...model.choice, ...part } }),
-    use: () => {
-      const state = R.useTicket(model.state, model.choice);
-      update({ state }, { focusKey: 'result', message: `OK。${R.clock(state.active.end)}まで。お父さんにお知らせを送りました。` });
-    },
-    undo: () => update({ state: R.undo(model.state) }, { focusKey: 'push', message: '取り消しました。回数は元に戻りました。' }),
-    ask: () => update({ state: R.ask(model.state, model.choice) }, { focusKey: 'result', message: 'お父さんにお願いを送りました。' }),
+    pick: (minutes) => update({ minutes, hasError: false }),
+    write: (reason) => { model = { ...model, reason }; }, // 日本語の変換を壊さないよう、描き直さない
+    openMore: () => update({ isMoreOpen: true }, { focusKey: 'form' }),
+    ask: sendRequest,
     answer: (reply) => update({ state: R.answer(model.state, reply) }, {
       message: reply === 'ok' ? 'OKと返事しました。本人の画面に出ます。' : '今日はなしと返事しました。本人の画面に出ます。',
     }),
@@ -104,7 +108,7 @@
     document.querySelector('[data-reset]').addEventListener('click', () => reopen(model.scene));
   };
 
-  const isModel = (data) => Boolean(data?.state?.rules && Array.isArray(data.state.messages) && SCENES[data.scene] && data.choice);
+  const isModel = (data) => Boolean(data?.state?.rules && Array.isArray(data.state.requests) && SCENES[data.scene] && Number.isFinite(data.minutes));
 
   const start = (data) => {
     if (isModel(data)) model = { ...data, freshId: null };

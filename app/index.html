@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>さそいボタン 試作品</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="友達から急にゲームに誘われたとき、約束した条件の中ならその場で使えるようになるボタンの試作品。本人のスマホ画面と、お父さんのLINEに届く知らせの見本を並べて、場面を変えながら試せる。">
+<meta name="claude:search" content="スマホの時間をのばしたいとき、お父さんのLINEに1日1回だけ申請を送るボタンの試作品。本人のスマホ画面と、お父さんのLINEに届く申請の見本を並べて、場面を変えながら試せる。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 <body data-tab="son">
 <header class="top">
   <h1>さそいボタン<span class="tag">試作品</span></h1>
-  <p class="lead">友達に急に誘われたとき、約束した条件の中なら、その場で使えるようになるボタンです。</p>
+  <p class="lead">スマホの時間をのばしたいとき、お父さんのLINEに1日1回だけ申請を送るボタンです。返事を待つ間、電話をかけ直す必要はありません。</p>
   <p class="note">試作品なので、LINEは実際には送られず、スマホの時間も延びません。数字はすべて例です。</p>
   <a href="../about/">仕組みの説明を読む</a>
 </header>
@@ -23,8 +23,8 @@
   <section class="bench" aria-labelledby="bench-title">
     <h2 id="bench-title">場面をえらぶ</h2>
     <div class="scenes" role="group" aria-labelledby="bench-title">
-      <button type="button" data-scene="early">18:30に<br>誘いが来た</button>
-      <button type="button" data-scene="late">20:30に<br>誘いが来た</button>
+      <button type="button" data-scene="first">時間を<br>のばしたい</button>
+      <button type="button" data-scene="sent">もう一度<br>送りたくなった</button>
       <button type="button" data-scene="empty">今週の回数を<br>使い切った</button>
     </div>
     <div class="clock-row" role="group" aria-label="時計を進める">
@@ -58,7 +58,7 @@
     <h2 class="panel-title" id="father-title">お父さんのLINE<span class="tag tag-small">見本</span></h2>
     <div class="phone talk">
       <p class="talk-name" id="talk-name">さそいボタン</p>
-      <ol class="talk-list" id="father-list" aria-label="届いた知らせ"></ol>
+      <ol class="talk-list" id="father-list" aria-label="届いた申請"></ol>
     </div>
   </section>
 
