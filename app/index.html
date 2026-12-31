@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>さそいボタン 試作品</title>
+<title>延長ボタン 試作品</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="スマホの時間をのばしたいとき、お父さんのLINEに1日1回だけ申請を送るボタンの試作品。本人のスマホ画面と、お父さんのLINEに届く申請の見本を並べて、場面を変えながら試せる。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,15 +13,15 @@
 </head>
 <body data-tab="son">
 <header class="top">
-  <h1>さそいボタン<span class="tag">試作品</span></h1>
+  <h1>延長ボタン<span class="tag">試作品</span></h1>
   <p class="lead">スマホの時間をのばしたいとき、お父さんのLINEに1日1回だけ申請を送るボタンです。返事を待つ間、電話をかけ直す必要はありません。</p>
-  <p class="note">試作品なので、LINEは実際には送られず、スマホの時間も延びません。数字はすべて例です。</p>
+  <p class="note">試作品のため、LINEは実際には送られず、スマホの時間ものびません。本人の画面とお父さんのLINEの両方をここで試せます。数字はすべて例です。</p>
   <a href="../about/">仕組みの説明を読む</a>
 </header>
 
 <main class="stage">
   <section class="bench" aria-labelledby="bench-title">
-    <h2 id="bench-title">場面をえらぶ</h2>
+    <h2 id="bench-title">場面を選ぶ</h2>
     <div class="scenes" role="group" aria-labelledby="bench-title">
       <button type="button" data-scene="first">時間を<br>のばしたい</button>
       <button type="button" data-scene="sent">もう一度<br>送りたくなった</button>
@@ -36,7 +36,7 @@
   </section>
 
   <div class="tabs" role="group" aria-label="見る画面">
-    <button type="button" data-tab-to="son">本人のスマホ</button>
+    <button type="button" data-tab-to="son">本人のスマホ<span class="badge num" id="son-unread" hidden></span></button>
     <button type="button" data-tab-to="father">お父さんのLINE<span class="badge num" id="unread" hidden></span></button>
   </div>
 
@@ -57,14 +57,14 @@
   <section class="panel father" aria-labelledby="father-title">
     <h2 class="panel-title" id="father-title">お父さんのLINE<span class="tag tag-small">見本</span></h2>
     <div class="phone talk">
-      <p class="talk-name" id="talk-name">さそいボタン</p>
+      <p class="talk-name" id="talk-name">延長ボタン</p>
       <ol class="talk-list" id="father-list" aria-label="届いた申請"></ol>
     </div>
   </section>
 
   <section class="rules" aria-labelledby="rules-title">
     <h2 id="rules-title">3人で決める条件</h2>
-    <p>ここを変えると、ボタンの答えも変わります。場面は最初に戻ります。</p>
+    <p>ここを変えると、画面の数字や「特別なお願い」になる条件も変わります。場面は最初に戻ります。</p>
     <div id="rules-list"></div>
   </section>
 </main>

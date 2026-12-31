@@ -22,13 +22,30 @@
 
   const openScene = (scene, rules, tab) => ({
     scene, tab, minutes: rules.minutes, reason: '', hasError: false, isMoreOpen: false,
-    seen: 0, freshId: null, state: SCENES[scene](rules),
+    seen: 0, sonUpdated: false, freshId: null, state: SCENES[scene](rules),
   });
 
   let model = openScene('first', { ...R.DEFAULT_RULES }, 'son');
 
+  const drawBadge = (id, count, srText) => {
+    const node = $(id);
+    node.hidden = count <= 0;
+    node.removeAttribute('aria-label');
+    if (count > 0) {
+      const vis = document.createElement('span');
+      vis.setAttribute('aria-hidden', 'true');
+      vis.textContent = String(count);
+      const sr = document.createElement('span');
+      sr.className = 'sr-only';
+      sr.textContent = srText;
+      node.replaceChildren(vis, sr);
+    } else {
+      node.replaceChildren();
+    }
+  };
+
   const drawBench = () => {
-    const { state, scene, tab, seen } = model;
+    const { state, scene, tab, seen, sonUpdated } = model;
     $('bench-clock').textContent = R.clock(state.now);
     document.querySelectorAll('[data-scene]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scene === scene)));
     document.querySelectorAll('[data-advance]').forEach((b) => {
@@ -37,9 +54,8 @@
     document.querySelectorAll('[data-tab-to]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tabTo === tab)));
     document.body.dataset.tab = tab;
     const unread = state.requests.length - seen;
-    $('unread').hidden = unread <= 0;
-    $('unread').textContent = unread > 0 ? String(unread) : '';
-    $('unread').setAttribute('aria-label', `未読${unread}件`);
+    drawBadge('unread', unread, ` 未読${unread}件`);
+    drawBadge('son-unread', sonUpdated ? 1 : 0, ' 返事あり');
   };
 
   const draw = (focusKey) => {
@@ -60,10 +76,20 @@
     const next = { ...model, ...patch };
     const count = next.state.requests.length;
     const hasNew = count > model.state.requests.length;
+    const prevStatus = R.latest(model.state)?.status;
+    const nextStatus = R.latest(next.state)?.status;
+    const statusChanged = !('sonUpdated' in patch)
+      && next.state.requests.length === model.state.requests.length
+      && prevStatus !== nextStatus
+      && Boolean(nextStatus);
+    const sonUpdated = next.tab === 'son'
+      ? false
+      : ('sonUpdated' in patch ? patch.sonUpdated : (model.sonUpdated || statusChanged));
     model = {
       ...next,
       freshId: hasNew ? count : null,
       seen: next.tab === 'father' ? count : Math.min(next.seen, count),
+      sonUpdated,
     };
     draw(focusKey);
     if (message) say(message);
@@ -81,7 +107,18 @@
 
   const actions = {
     pick: (minutes) => update({ minutes, hasError: false }),
-    write: (reason) => { model = { ...model, reason }; }, // 日本語の変換を壊さないよう、描き直さない
+    write: (reason) => {
+      model = { ...model, reason };
+      if (model.hasError && reason.trim()) {
+        model = { ...model, hasError: false };
+        const field = $('reason');
+        if (field) {
+          field.removeAttribute('aria-invalid');
+          field.removeAttribute('aria-describedby');
+        }
+        $('reason-error')?.remove();
+      }
+    }, // 日本語の変換を壊さないよう、描き直さない
     openMore: () => update({ isMoreOpen: true }, { focusKey: 'form' }),
     ask: sendRequest,
     answer: (reply) => update({ state: R.answer(model.state, reply) }, {
@@ -89,7 +126,14 @@
     }),
     setRule: (name, value) => {
       const { rules } = R.setRule(model.state, name, value);
-      if (rules !== model.state.rules) update(openScene(model.scene, rules, model.tab));
+      if (rules !== model.state.rules) {
+        const meta = V.RULE_ROWS.find((row) => row.name === name);
+        const label = meta ? `${meta.label}${meta.unit}` : name;
+        const shown = meta ? meta.show(rules[name]) : String(rules[name]);
+        update(openScene(model.scene, rules, model.tab), {
+          message: `${label}を${shown}にしました。場面は最初に戻ります。`,
+        });
+      }
     },
   };
 

@@ -42,6 +42,7 @@ h3 { font-size: 1.2rem; }
 strong { font-weight: 900; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 .body { max-width: 40em; margin-top: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
 .btn {
   display: inline-flex; align-items: center; min-height: 52px; padding: 10px 26px;
@@ -177,22 +178,30 @@ strong { font-weight: 900; }
 .foot .btn { margin-top: 8px; }
 .foot :focus-visible { outline-color: var(--on-ground); }
 
+@media (max-width: 374px) {
+  .chart { --gap: 24px; }
+  .lane-name { margin: 0 -8px; }
+  .steps li, .no-ok { padding: 10px 7px; }
+  .steps strong, .no-ok strong { font-size: 0.94rem; }
+}
+
 @media (min-width: 760px) {
   .stages { grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
-  .scene { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px; padding: 40px 0; }
+  .scene { padding: 36px 0; }
   .talks { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .roles thead { position: static; width: auto; height: auto; clip-path: none; }
   .roles tbody tr { display: table-row; }
   .roles th, .roles tbody th, .roles td { display: table-cell; padding: 16px 20px 16px 0; vertical-align: top; border-top: 1px solid var(--edge); }
   .roles thead th { border-top: 0; padding: 0 20px 10px 0; color: var(--ink-soft); font-weight: 700; }
-  .roles tbody th { width: 7em; }
-  .roles td { width: 44%; }
+  .roles thead th:first-child, .roles tbody th { width: 7.5em; white-space: nowrap; }
+  .roles td { width: auto; }
   .roles td::before { content: none; }
   .two { grid-template-columns: 1fr 1fr; gap: 64px; }
 }
 
 /* 流れ図を横向きにする。段は上が本人、下がお父さん */
 @media (min-width: 960px) {
+  .scene { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px; padding: 40px 0; }
   .chart { grid-template-columns: 5em repeat(5, 1fr); grid-template-rows: 1fr 1fr; gap: 44px 30px; padding: 16px 0; }
   .lane-name { display: flex; align-items: center; margin: -16px 0; padding: 16px; text-align: left; }
   .lane-me { grid-area: 1 / 1 / 2 / -1; }

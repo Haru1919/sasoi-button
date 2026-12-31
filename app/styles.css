@@ -53,6 +53,7 @@ body {
   background: var(--ground);
   color: var(--on-ground);
   font: 500 16px/1.7 var(--font-body);
+  line-break: strict;
   -webkit-text-size-adjust: 100%;
 }
 h1, h2, h3, p, ul, ol { margin: 0; }
@@ -79,8 +80,8 @@ button {
   touch-action: manipulation;
   transition: transform 120ms var(--ease);
 }
-button:hover { background: var(--surface-2); }
-button:active { transform: translateY(2px); }
+button:not(:disabled):not([aria-disabled="true"]):hover { background: var(--surface-2); }
+button:not(:disabled):not([aria-disabled="true"]):active { transform: translateY(2px); }
 button[aria-disabled="true"], button:disabled { opacity: 0.45; cursor: not-allowed; }
 button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
 
@@ -102,7 +103,17 @@ button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
 .clock-row button { font-size: 14px; }
 .bench-clock { font-weight: 700; margin-right: 4px; }
 .bench-clock .num { font-size: 24px; }
-.tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px 0;
+  margin: -8px 0;
+  background: var(--ground);
+}
 .badge { display: inline-block; min-width: 22px; margin-left: 6px; padding: 0 6px; border-radius: 11px; background: #c62828; color: #fff; font-size: 14px; line-height: 22px; }
 
 /* 2つの画面 */
@@ -141,7 +152,8 @@ legend { padding: 0; font-size: 14px; font-weight: 700; }
 .chip { position: relative; display: block; cursor: pointer; }
 .chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .chip-face { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 46px; padding: 6px; border: 2px solid var(--hair); border-radius: 10px; font-weight: 700; text-align: center; line-height: 1.3; }
-.chip-mark { padding: 0 6px; border: 1px solid currentColor; border-radius: 5px; font-size: 13px; }
+.chip-text { white-space: nowrap; }
+.chip-mark { flex: none; padding: 0 6px; border: 1px solid currentColor; border-radius: 5px; font-size: 13px; white-space: nowrap; }
 .chip input:hover + .chip-face { background: var(--surface-2); }
 .chip input:checked + .chip-face { border-color: var(--ink); background: var(--ink); color: var(--surface); }
 .chip input:focus-visible + .chip-face { outline: 3px solid var(--blue); outline-offset: 3px; }
@@ -156,9 +168,9 @@ legend { padding: 0; font-size: 14px; font-weight: 700; }
 .reason textarea[aria-invalid="true"] { border-color: var(--error); }
 .error { margin-top: 6px; color: var(--error); font-size: 15px; font-weight: 700; }
 .push { width: 100%; min-height: 68px; margin-top: 14px; border-width: 3px; border-radius: 16px; background: var(--main); color: var(--on-main); font-size: 21px; font-weight: 900; }
-.push:hover { background: color-mix(in srgb, var(--main) 86%, #fff); }
+.push:not(:disabled):not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--main) 86%, #fff); }
 .push-ask { background: var(--blue); color: var(--on-blue); }
-.push-ask:hover { background: color-mix(in srgb, var(--blue) 86%, #fff); }
+.push-ask:not(:disabled):not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--blue) 86%, #fff); }
 .push:disabled { background: var(--surface-2); color: var(--ink); font-size: 18px; opacity: 1; }
 
 .result { margin-bottom: 14px; padding: 16px; border-radius: 16px; background: var(--surface-2); }
@@ -168,8 +180,7 @@ legend { padding: 0; font-size: 14px; font-weight: 700; }
 .result-until { font-size: 20px; font-weight: 900; }
 .result-until .num { padding-right: 4px; font-size: 62px; line-height: 1.05; }
 .plain { width: 100%; margin-top: 12px; border: 0; background: transparent; color: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
-.result-ok .plain:hover { background: rgb(0 0 0 / 8%); }
-.result h3:focus { outline: none; }
+.result h3:focus:not(:focus-visible), .form h3:focus:not(:focus-visible) { outline: none; }
 
 .meal { margin-top: 16px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
 .meal summary { padding: 12px 0; font-weight: 700; cursor: pointer; }
@@ -201,8 +212,9 @@ legend { padding: 0; font-size: 14px; font-weight: 700; }
 
 /* 条件 */
 .rules > p { font-size: 15px; }
-.rule { display: grid; grid-template-columns: minmax(0, 1fr) 46px minmax(5.4em, auto) 46px; align-items: center; gap: 6px; padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--on-ground) 30%, transparent); }
-.rule-label { font-weight: 700; }
+.rule { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(4.8em, auto) 44px; align-items: center; gap: 4px 6px; padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--on-ground) 30%, transparent); }
+.rule-label { font-weight: 700; font-size: 15px; line-height: 1.4; word-break: auto-phrase; }
+.rule-unit { display: inline-block; white-space: nowrap; }
 .rule button { padding: 0; font-size: 20px; }
 .rule-value { font-size: 20px; text-align: center; white-space: nowrap; }
 .rule-total { margin-top: 12px; font-size: 15px; }
@@ -210,6 +222,20 @@ legend { padding: 0; font-size: 14px; font-weight: 700; }
 
 @keyframes pop { from { opacity: 0; transform: scale(0.94); } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+@media (max-width: 359px) {
+  .scenes { grid-template-columns: minmax(0, 1fr); }
+  .scenes br { display: none; }
+}
+@media (min-width: 360px) and (max-width: 440px) {
+  .scenes button { font-size: 13px; padding-inline: 4px; }
+}
+@media (max-width: 374px) {
+  .chip-face { gap: 4px; padding: 6px 4px; font-size: 14px; }
+  .chip-mark { padding: 0 4px; font-size: 12px; }
+  .rule { gap: 4px; grid-template-columns: minmax(0, 1fr) 44px minmax(4.5em, auto) 44px; }
+  .rule-label { font-size: 14px; }
+}
 
 @media (min-width: 760px) {
   body { padding: 32px 28px 64px; }
@@ -232,6 +258,8 @@ legend { padding: 0; font-size: 14px; font-weight: 700; }
   .scenes { grid-template-columns: minmax(0, 1fr); }
   .scenes br { display: none; }
   .bench-clock { width: 100%; }
+  .rule { gap: 4px; grid-template-columns: minmax(0, 1fr) 44px minmax(4.5em, auto) 44px; }
+  .rule-label { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

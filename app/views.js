@@ -25,10 +25,10 @@
   const radio = ({ name, value, label, isChecked, mark, onPick }) =>
     el('label', { class: 'chip' },
       el('input', { type: 'radio', name, value, checked: isChecked, 'data-key': `${name}-${value}`, onchange: () => onPick(value) }),
-      el('span', { class: 'chip-face' }, label, mark && el('span', { class: 'chip-mark' }, mark)));
+      el('span', { class: 'chip-face' }, el('span', { class: 'chip-text' }, label), mark && el('span', { class: 'chip-mark' }, mark)));
 
   const lengths = ({ state, minutes }, actions) => el('fieldset', { class: 'chips chips-2' },
-    el('legend', {}, 'どのくらい'),
+    el('legend', {}, 'のばす時間'),
     LENGTHS.map((value) => radio({
       name: 'minutes', value, label: R.span(value), isChecked: minutes === value,
       mark: R.decide(state, value).type === 'special' && '理由', onPick: actions.pick,
@@ -37,7 +37,7 @@
   const reasonField = ({ reason, hasError }, actions) => el('div', { class: 'reason' },
     el('label', { for: 'reason' }, `理由（${R.NOTE_LIMIT}文字まで。お父さんに届きます）`),
     el('textarea', {
-      id: 'reason', rows: 3, maxlength: R.NOTE_LIMIT, 'data-key': 'reason', placeholder: '例：友だちと大会に出るから',
+      id: 'reason', rows: 3, maxlength: R.NOTE_LIMIT, 'data-key': 'reason', placeholder: '例：友達と大会に出るから',
       'aria-invalid': hasError ? 'true' : undefined, 'aria-describedby': hasError ? 'reason-error' : undefined,
       oninput: (event) => actions.write(event.target.value),
     }, reason),
@@ -60,15 +60,15 @@
       el('p', { class: 'preview' }, num(`＋${R.span(minutes)}`)),
       isSpecial && specialNote(d, model, actions),
       el('button', { type: 'button', 'data-key': 'push', class: isSpecial ? 'push push-ask' : 'push', onclick: actions.ask },
-        isSpecial ? '理由をつけてお願いする' : 'お父さんに申請する'),
-      el('p', { class: 'small' }, `${isSpecial ? 'お願い' : '申請'}は1日1回です。送ったあとの送り直しはできません。${state.rules.wait}分たっても返事がなければ、今日は延長なしです。`));
+        isSpecial ? '理由を書いてお願いする' : 'お父さんに申請する'),
+      el('p', { class: 'small' }, `${isSpecial ? 'お願い' : '申請'}は1日1回です。送ったあとの取り消しや送り直しはできません。${state.rules.wait}分たっても返事がなければ、今日は延長なしです。`));
   };
 
   const REQUEST_CARDS = {
     waiting: (s) => ['お父さんの返事を待っています', 'もう届いています。送り直しや電話はいりません。', `${R.clock(R.deadline(s))}までに返事がなければ、今日は延長なしです。`],
     ok: () => ['OK', 'お父さんが、ファミリーリンクで時間を足しました。'],
-    no: () => ['今日は延長なしになりました', 'お父さんから「今日はなし」と返事が来ました。'],
-    expired: (s) => ['今日は延長なしになりました', `${s.rules.wait}分たっても返事がなかったので、今日はここまでです。`],
+    no: () => ['今日は延長なしになりました', 'お父さんから「今日はなし」と返事が来ました。今週の回数は減っていません。'],
+    expired: (s) => ['今日は延長なしになりました', `${s.rules.wait}分たっても返事がなかったので、今日はここまでです。今週の回数は減っていません。`],
   };
 
   const requestCard = (state) => {
@@ -83,7 +83,9 @@
 
   const locked = (type) => el('div', { class: 'form' },
     el('button', { type: 'button', class: 'push', disabled: true }, type === 'waiting' ? '今日はもう送りました' : '今日はもう送れません'),
-    el('p', { class: 'small' }, 'また明日、申請できます。'));
+    el('p', { class: 'small' }, type === 'waiting'
+      ? 'お父さんの返事が来るまで、次の申請はできません。'
+      : 'また明日、申請できます。'));
 
   const sonMain = (model, actions) => {
     const { state, minutes, isMoreOpen } = model;
@@ -124,22 +126,23 @@
 
   /* ---- 3人で決める条件 ---- */
   const RULE_ROWS = [
-    { name: 'base', label: 'ふだんの時間（週）', step: 60, show: R.span },
-    { name: 'minutes', label: '延長の長さ（1回）', step: 30, show: R.span },
-    { name: 'perWeek', label: '延長の回数（週）', step: 1, show: (v) => `${v}回` },
-    { name: 'wait', label: '返事を待つ時間', step: 15, show: R.span },
+    { name: 'base', label: 'ふだんの時間', unit: '（週）', step: 60, show: R.span },
+    { name: 'minutes', label: '延長の長さ', unit: '（1回）', step: 30, show: R.span },
+    { name: 'perWeek', label: '延長の回数', unit: '（週）', step: 1, show: (v) => `${v}回` },
+    { name: 'wait', label: '返事を待つ時間', unit: '', step: 15, show: R.span },
   ];
 
-  const ruleRow = (rules, actions) => ({ name, label, step, show }) => {
+  const ruleRow = (rules, actions) => ({ name, label, unit, step, show }) => {
     const value = rules[name];
     const { min, max } = R.RULE_RANGE[name];
+    const fullLabel = `${label}${unit}`;
     const button = (text, next, hint) => el('button', {
-      type: 'button', 'data-key': `${name}${text}`, 'aria-label': `${label}を${hint}`,
+      type: 'button', 'data-key': `${name}${text}`, 'aria-label': `${fullLabel}を${hint}`,
       'aria-disabled': next < min || next > max ? 'true' : undefined,
       onclick: () => actions.setRule(name, next),
     }, text);
     return el('div', { class: 'rule' },
-      el('span', { class: 'rule-label' }, label),
+      el('span', { class: 'rule-label' }, label, unit && el('span', { class: 'rule-unit' }, unit)),
       button('−', value - step, '減らす'), num(show(value), 'rule-value'), button('＋', value + step, '増やす'));
   };
 
@@ -149,5 +152,5 @@
       el('strong', {}, `1週間で${R.span(R.weeklyTotal(state.rules))}`), 'です（特別なお願いを除く）。'),
   ];
 
-  globalThis.InviteViews = { sonTop, sonMain, sonLog, fatherList, rulesList };
+  globalThis.InviteViews = { sonTop, sonMain, sonLog, fatherList, rulesList, RULE_ROWS };
 })();

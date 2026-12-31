@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>延長の申請の仕組み</title>
+<title>延長ボタン｜仕組みの説明</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="スマホの時間の延長を、アプリから1日1回だけお父さんのLINEに申請する仕組みの説明。ふだんの時間、延長の申請、特別なお願いの3段階。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,8 +14,8 @@
 <body>
   <header class="hero">
     <div class="wrap">
-      <h1>延長の申請は、<br>1日1回送るだけ</h1>
-      <p class="lead">いまは、延長したいときに電話がつながるまで何度もかけ直すことがあります。これからは、アプリから1日1回だけ申請し、お父さんは公式LINEのボタンで答えます。</p>
+      <h1>スマホの延長は、<br>1日1回送るだけ</h1>
+      <p class="lead">スマホの時間をのばしたいとき、つながるまで電話をかけ直す必要がなくなります。アプリから1日1回だけ送り、お父さんは公式LINEのボタンで答える仕組みです。</p>
       <p class="hero-links"><a class="btn" href="#h-flow">流れを図で見る</a><a class="text-link" href="../app/">試作品をさわってみる</a></p>
     </div>
   </header>
@@ -24,23 +24,23 @@
     <section class="band" aria-labelledby="h-flow">
       <div class="wrap">
         <h2 id="h-flow">申請してから、延長されるまで</h2>
-        <p class="body">本人がするのは、最初の申請だけです。そのあとはお父さんの番で、時間を足すのも返事をするのもお父さんです。</p>
+        <p class="body">本人がするのは、最初の申請だけです。そのあとは、お父さんが時間を足して返事をします。</p>
         <div class="chart">
-          <p class="lane-name lane-me"><strong>本人</strong></p>
-          <p class="lane-name lane-dad"><strong>お父さん</strong></p>
+          <p class="lane-name lane-me" aria-hidden="true"><strong>本人</strong></p>
+          <p class="lane-name lane-dad" aria-hidden="true"><strong>お父さん</strong></p>
           <ol class="steps">
-            <li class="st1"><strong>申請する</strong><span>アプリから1日1回</span></li>
-            <li class="st2"><strong>申請が届く</strong><span>公式LINEで見て決める</span></li>
-            <li class="st3"><strong>1時間足す</strong><span>ファミリーリンクで操作</span></li>
-            <li class="st4"><strong>OKを押す</strong><span>公式LINEの「足したのでOK」</span></li>
-            <li class="st5"><strong>1時間<wbr>のびる</strong><span>アプリにもOKと出る</span></li>
+            <li class="st1"><strong><span class="sr-only">本人、</span>申請する</strong><span>アプリから1日1回</span></li>
+            <li class="st2"><strong><span class="sr-only">お父さん、</span>申請が届く</strong><span>公式LINEで見て決める</span></li>
+            <li class="st3"><strong><span class="sr-only">お父さん、</span>1時間足す</strong><span>ファミリーリンクで操作</span></li>
+            <li class="st4"><strong><span class="sr-only">お父さん、</span>OKを押す</strong><span>公式LINEの「足したのでOK」</span></li>
+            <li class="st5"><strong><span class="sr-only">本人、</span>1時間<wbr>のびる</strong><span>アプリにもOKと出る</span></li>
           </ol>
           <div class="no-ok">
-            <p><strong>今日は<wbr>延長なし</strong></p>
+            <p><strong><span class="sr-only">延長されない場合：</span>今日は<wbr>延長なし</strong></p>
             <p>「今日はなし」が押されたとき、または30分返事がないとき。次の日にまた申請できます。</p>
           </div>
         </div>
-        <p class="body after"><strong>時間を足すのが先、OKを押すのがあとです。</strong>逆にすると、アプリにはOKと出たのにスマホが使えない、ということが起きるためです。</p>
+        <p class="body after"><strong>時間を足すのが先、OKを押すのがあとです。</strong>逆にすると、アプリにOKと出たのにスマホが使えない状態になるためです。</p>
       </div>
     </section>
 
@@ -50,19 +50,19 @@
         <table class="roles compare">
           <thead><tr><th>くらべること</th><th>いま</th><th>これから</th></tr></thead>
           <tbody>
-            <tr><th scope="row">頼み方</th><td data-h="いま">つながるまで、何度も電話する</td><td data-h="これから">アプリから1回送る。送ったあとは、その日のボタンがロックされる</td></tr>
-            <tr><th scope="row">答え方</th><td data-h="いま">電話に出て、理由を聞いて決める</td><td data-h="これから">電話に出られないときも、LINEを見てボタンで答える</td></tr>
+            <tr><th scope="row">頼み方</th><td data-h="いま">つながるまで、何度も電話する</td><td data-h="これから">アプリから1回だけ送る。送ったあとは、その日はもう送れない</td></tr>
+            <tr><th scope="row">答え方</th><td data-h="いま">電話に出て、理由を聞いて決める</td><td data-h="これから">手の空いたときにLINEのボタンで答える。返事できない日は何もしなくてよい</td></tr>
             <tr><th scope="row">待つ時間</th><td data-h="いま">いつ答えが出るかわからない</td><td data-h="これから">長くても30分で決まる</td></tr>
           </tbody>
         </table>
-        <p class="body after"><strong>変わらないこと：</strong>時間を管理するのはお父さんです。先生はファミリーリンクに入らず、カードにもパスワードにも触れません。</p>
+        <p class="body after"><strong>変わらないこと：</strong>時間を決めるのは、これまでどおりお父さんです。先生はファミリーリンクに入らず、クレジットカードやパスワードにも触れません。</p>
       </div>
     </section>
 
     <section class="band" aria-labelledby="h-stage">
       <div class="wrap">
         <h2 id="h-stage">1週間の時間は、3つの段階で決める</h2>
-        <p class="body">週50時間まで使える場合の例です。はじめから50時間にはせず、45時間に設定しておき、残りの5時間を「延長」として使います。数字はすべて例で、本当の数字は3人で決めます。</p>
+        <p class="body">週50時間まで使える場合の例です。はじめから50時間にはせず、45時間に設定しておき、残りの5時間を「延長」の枠にします。数字はすべて例で、実際の数字は3人で決めます。</p>
         <div class="stages">
           <figure class="hours">
             <svg viewBox="0 0 298 148" role="img" aria-label="50マスのうち45マスがふだんの時間、残りの5マスが延長の時間"><rect class="h-usual" x="1" y="1" width="26" height="26" rx="3"/><rect class="h-usual" x="31" y="1" width="26" height="26" rx="3"/><rect class="h-usual" x="61" y="1" width="26" height="26" rx="3"/><rect class="h-usual" x="91" y="1" width="26" height="26" rx="3"/><rect class="h-usual" x="121" y="1" width="26" height="26" rx="3"/><rect class="h-usual" x="151" y="1" width="26" height="26" rx="3"/><rect class="h-usual" x="181" y="1" width="26" height="26" rx="3"/><rect class="h-usual" x="211" y="1" width="26" height="26" rx="3"/><rect class="h-usual" x="241" y="1" width="26" height="26" rx="3"/><rect class="h-usual" x="271" y="1" width="26" height="26" rx="3"/><rect class="h-usual" x="1" y="31" width="26" height="26" rx="3"/><rect class="h-usual" x="31" y="31" width="26" height="26" rx="3"/><rect class="h-usual" x="61" y="31" width="26" height="26" rx="3"/><rect class="h-usual" x="91" y="31" width="26" height="26" rx="3"/><rect class="h-usual" x="121" y="31" width="26" height="26" rx="3"/><rect class="h-usual" x="151" y="31" width="26" height="26" rx="3"/><rect class="h-usual" x="181" y="31" width="26" height="26" rx="3"/><rect class="h-usual" x="211" y="31" width="26" height="26" rx="3"/><rect class="h-usual" x="241" y="31" width="26" height="26" rx="3"/><rect class="h-usual" x="271" y="31" width="26" height="26" rx="3"/><rect class="h-usual" x="1" y="61" width="26" height="26" rx="3"/><rect class="h-usual" x="31" y="61" width="26" height="26" rx="3"/><rect class="h-usual" x="61" y="61" width="26" height="26" rx="3"/><rect class="h-usual" x="91" y="61" width="26" height="26" rx="3"/><rect class="h-usual" x="121" y="61" width="26" height="26" rx="3"/><rect class="h-usual" x="151" y="61" width="26" height="26" rx="3"/><rect class="h-usual" x="181" y="61" width="26" height="26" rx="3"/><rect class="h-usual" x="211" y="61" width="26" height="26" rx="3"/><rect class="h-usual" x="241" y="61" width="26" height="26" rx="3"/><rect class="h-usual" x="271" y="61" width="26" height="26" rx="3"/><rect class="h-usual" x="1" y="91" width="26" height="26" rx="3"/><rect class="h-usual" x="31" y="91" width="26" height="26" rx="3"/><rect class="h-usual" x="61" y="91" width="26" height="26" rx="3"/><rect class="h-usual" x="91" y="91" width="26" height="26" rx="3"/><rect class="h-usual" x="121" y="91" width="26" height="26" rx="3"/><rect class="h-usual" x="151" y="91" width="26" height="26" rx="3"/><rect class="h-usual" x="181" y="91" width="26" height="26" rx="3"/><rect class="h-usual" x="211" y="91" width="26" height="26" rx="3"/><rect class="h-usual" x="241" y="91" width="26" height="26" rx="3"/><rect class="h-usual" x="271" y="91" width="26" height="26" rx="3"/><rect class="h-usual" x="1" y="121" width="26" height="26" rx="3"/><rect class="h-usual" x="31" y="121" width="26" height="26" rx="3"/><rect class="h-usual" x="61" y="121" width="26" height="26" rx="3"/><rect class="h-usual" x="91" y="121" width="26" height="26" rx="3"/><rect class="h-usual" x="121" y="121" width="26" height="26" rx="3"/><rect class="h-extra" x="151" y="121" width="26" height="26" rx="3"/><rect class="h-extra" x="181" y="121" width="26" height="26" rx="3"/><rect class="h-extra" x="211" y="121" width="26" height="26" rx="3"/><rect class="h-extra" x="241" y="121" width="26" height="26" rx="3"/><rect class="h-extra" x="271" y="121" width="26" height="26" rx="3"/></svg>
@@ -82,7 +82,7 @@
             <li class="s-special">
               <h3>特別なお願い</h3>
               <p class="stage-num">理由を書いて送る</p>
-              <p>1時間では足りない日や、5回を使い切った週に送ります。決めるのはお父さんです。</p>
+              <p>1時間では足りない日や、5回を使い切った週に、1日1回まで送れます。OKが出ても週の回数は減りません。</p>
             </li>
           </ol>
         </div>
@@ -95,14 +95,14 @@
 
         <article class="scene">
           <div class="scene-text">
-            <h3>友達に急にゲームに誘われた</h3>
-            <p>アプリで長さを選んで、1回送ります。お父さんのLINEにボタンが届きます。仕事中で電話に出られないときも、ボタンなら押せます。</p>
+            <h3>友達から急にゲームに誘われた</h3>
+            <p>アプリで長さを選んで、1回送ります。お父さんのLINEにボタンが届きます。電話に出られないときでも、手の空いたときにボタンだけで返事できます。</p>
           </div>
           <div class="talks">
             <div class="screen">
               <p class="who">本人の画面</p>
-              <p class="press">1時間の延長を申請する</p>
-              <p class="result wait-r">お父さんの返事を待っています。30分たったら終わりです。</p>
+              <p class="press">お父さんに申請する</p>
+              <p class="result wait-r">お父さんの返事を待っています。30分返事がなければ、今日は延長なしです。</p>
             </div>
             <div class="line">
               <p class="who">お父さんのLINE</p>
@@ -149,7 +149,7 @@
     <section class="band tint" aria-labelledby="h-frame">
       <div class="wrap">
         <h2 id="h-frame">ファミリーリンクは、そのまま使う</h2>
-        <p class="body">スマホの時間を決めるのは、これまでどおりお父さんのファミリーリンクです。アプリは、申請と返事をやりとりするだけです。週の合計は設定できないので、曜日ごとに分けて入れます。</p>
+        <p class="body">スマホの時間を決めるのは、これまでどおりお父さんのファミリーリンクです。アプリがするのは、申請と返事のやりとりだけです。ファミリーリンクには週の合計の設定がないため、曜日ごとに分けて入れます。</p>
         <table class="roles">
           <thead><tr><th>曜日</th><th>1日の時間</th><th>合計</th></tr></thead>
           <tbody>
@@ -167,7 +167,7 @@
         <table class="roles">
           <thead><tr><th>だれ</th><th>始める前に一度</th><th>始まってから</th></tr></thead>
           <tbody>
-            <tr><th scope="row">お父さん</th><td data-h="始める前に一度">公式LINEを友だちに追加し、曜日ごとの時間を設定する</td><td data-h="始まってから">申請が届いたら、OKかなしかをボタンで答える</td></tr>
+            <tr><th scope="row">お父さん</th><td data-h="始める前に一度">公式LINEを友だちに追加し、曜日ごとの時間を設定する</td><td data-h="始まってから">申請が届いたら、ボタンで答える（OKのときは、先にファミリーリンクで時間を足す）</td></tr>
             <tr><th scope="row">本人</th><td data-h="始める前に一度">アプリをホーム画面に置く</td><td data-h="始まってから">延長したい日に、1回だけ申請する</td></tr>
             <tr><th scope="row">お母さん</th><td data-h="始める前に一度">条件を一緒に決める</td><td data-h="始まってから">延長の返事はしなくてよい。ごはんの順番などは本人と決める</td></tr>
             <tr><th scope="row">先生</th><td data-h="始める前に一度">アプリと公式LINEを作る</td><td data-h="始まってから">不具合を直し、試したあとに見直しを手伝う</td></tr>
@@ -176,19 +176,19 @@
       </div>
     </section>
 
-    <section class="band tint" aria-labelledby="h-limit">
+    <section class="band tint" aria-labelledby="h-limit h-prep">
       <div class="wrap two">
         <div>
           <h2 id="h-limit">できないこと</h2>
           <ul class="plain">
             <li><strong>アプリから時間はのばせません。</strong>お父さんがファミリーリンクで足したときにのびます。</li>
             <li><strong>返事がない日は、延長できません。</strong>アプリが代わりにOKを出すことはありません。</li>
-            <li><strong>週の合計は自動で止まりません。</strong>ファミリーリンクは曜日ごとの設定なので、45時間を曜日に分けて入れます。</li>
+            <li><strong>週の合計時間では制限できません。</strong>ファミリーリンクは曜日ごとの設定なので、45時間を曜日に分けて入れます。</li>
             <li><strong>電話は止められません。</strong>「延長のお願いは電話ではしない」を3人の約束にします。急用の電話は別です。</li>
           </ul>
         </div>
         <div>
-          <h2>始める前にすること</h2>
+          <h2 id="h-prep">始める前にすること</h2>
           <h3>3人で決める</h3>
           <ul class="check">
             <li>曜日ごとの時間</li>
@@ -210,12 +210,12 @@
       <div class="wrap">
         <h2 id="h-qa">よくある質問</h2>
         <div class="qa">
-          <details><summary>お父さんが返事をできない日は？</summary><p>30分たつと、その日は延長なしで終わりです。週の回数は減りません。次の日にまた1回申請できます。</p></details>
+          <details><summary>お父さんが返事できない日は？</summary><p>30分たつと、その日は延長なしで終わりです。週の回数は減りません。次の日にまた1回申請できます。</p></details>
           <details><summary>まちがえて送ったら？</summary><p>取り消しも送り直しもできません。送る前に、そのことが画面に出ます。</p></details>
           <details><summary>「今日はなし」のあとに、特別なお願いは送れる？</summary><p>送れません。その日の答えは1回で決まりです。</p></details>
-          <details><summary>OKが出たあと、もっと必要になったら？</summary><p>理由を書いて、特別なお願いをその日に1回だけ送れます。</p></details>
+          <details><summary>OKが出たあと、もっと必要になったら？</summary><p>理由を書いて、特別なお願いをその日に1回だけ送れます。OKが出ても週の回数は減りません。</p></details>
           <details><summary>使わなかった回数はどうなる？</summary><p>次の週には持ち越しません。月曜に5回へ戻ります。</p></details>
-          <details><summary>スマホの中身は見られる？</summary><p>見ません。残るのは、申請した日時、長さ、理由、返事だけです。</p></details>
+          <details><summary>スマホの中身は見られる？</summary><p>見ません。アプリに残るのは、申請した日時・長さ・理由・返事だけです。</p></details>
           <details><summary>条件はあとから変えられる？</summary><p>変えられます。3人で話して、お父さんがOKしたら新しい条件にします。</p></details>
         </div>
       </div>
@@ -225,7 +225,7 @@
 <footer class="foot">
   <div class="wrap">
     <h2>試作品で流れを確かめる</h2>
-    <p>本人の画面とお父さんのLINEを、1つのページで動かせます。試作品なので、LINEは実際には送られず、スマホの時間も延びません。</p>
+    <p>「延長ボタン」の本人の画面とお父さんのLINEを、1つのページで試せます。試作品のため、LINEは実際には送られず、スマホの時間ものびません。</p>
     <p><a class="btn" href="../app/">試作品を開く</a></p>
   </div>
 </footer>
