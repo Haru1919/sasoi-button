@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>急な誘いの仕組み</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="友だちから急にゲームに誘われたときの、スマホの延長の仕組みを図で説明するページ。先に条件を一度だけ承認し、条件内ならアプリがその場でOKを出し、お父さんのLINEにはお知らせだけが届く。3つの場面の流れ、ファミリーリンクとの役割分担、始める前に決めることをまとめている。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="ticket" viewBox="0 0 48 32"><path d="M2 2h44v8.5a5.5 5.5 0 0 0 0 11V30H2v-8.500a5.500 5.500 0 0 0 0-11z" fill="var(--main)" stroke="var(--edge)" stroke-width="2.500" stroke-linejoin="round"/><path d="M17 8v16" stroke="var(--on-main)" stroke-width="2" stroke-dasharray="3 3"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>急に誘われても、その場で返事ができるようにする</h1>
+    <p class="lead">友だちとのゲームは、当日急に決まります。そこで「ここまでならOK」という条件を、お父さんに先に一度だけ承認してもらいます。条件の中なら、アプリがその場でOKを出し、お父さんのLINEにはお知らせが届きます。</p>
+
+    <div class="lanes">
+      <section class="lane" aria-labelledby="lane-now">
+        <h2 id="lane-now">いま</h2>
+        <ol class="flow">
+          <li>友だちから誘いが来る</li>
+          <li>お父さんに電話する</li>
+          <li class="wait">つながるまで待つ、かけ直す</li>
+          <li>理由を話してOKをもらう</li>
+          <li class="goal">ゲームを始める</li>
+        </ol>
+      </section>
+      <section class="lane next" aria-labelledby="lane-next">
+        <h2 id="lane-next">これから</h2>
+        <ol class="flow">
+          <li>友だちから誘いが来る</li>
+          <li>アプリのボタンを押す</li>
+          <li class="ok"><svg class="tk" aria-hidden="true"><use href="#ticket"/></svg>その場でOKが出る</li>
+          <li class="goal">ゲームを始める</li>
+        </ol>
+        <p class="side-note">同時に、お父さんのLINEにお知らせが届きます。返事はいりません。</p>
+      </section>
+    </div>
+    <p><a class="btn" href="../app/">試作品をさわってみる</a></p>
+  </div>
+</header>
+
+<main>
+  <section class="band" aria-labelledby="h-who">
+    <div class="wrap">
+      <h2 id="h-who">決めるのは、これまでどおりお父さん</h2>
+      <p class="body">変わるのは、決めるタイミングです。誘いのたびに決めるのをやめて、条件を先に決めておきます。</p>
+      <div class="timing">
+        <p class="t-label">いま</p>
+        <ul class="t-row">
+          <li class="t-empty">先に決めたことはない</li>
+          <li>誘い<b>承認を待つ</b></li>
+          <li>誘い<b>承認を待つ</b></li>
+          <li>誘い<b>承認を待つ</b></li>
+        </ul>
+        <p class="t-label">これから</p>
+        <ul class="t-row">
+          <li class="t-first">お父さんが条件を承認</li>
+          <li class="t-ok">誘い<b>すぐOK</b></li>
+          <li class="t-ok">誘い<b>すぐOK</b></li>
+          <li class="t-ok">誘い<b>すぐOK</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" aria-labelledby="h-rule">
+    <div class="wrap">
+      <h2 id="h-rule">その場でOKになる条件</h2>
+      <p class="body">3つとも満たせばOKです。数字はすべて例なので、始める前に3人で決めます。</p>
+      <ul class="rules">
+        <li><span class="r-name">長さ</span><strong>1回 <span class="num">1</span> 時間まで</strong></li>
+        <li><span class="r-name">回数</span><strong>1日 <span class="num">1</span> 回、週 <span class="num">3</span> 回まで</strong></li>
+        <li><span class="r-name">終わり</span><strong><span class="num">21</span> 時まで</strong></li>
+      </ul>
+      <figure class="week">
+        <ul aria-label="1週間に使う例。火曜、金曜、土曜に1回ずつ">
+          <li>月</li>
+          <li class="on">火<svg class="tk" aria-hidden="true"><use href="#ticket"/></svg></li>
+          <li>水</li>
+          <li>木</li>
+          <li class="on">金<svg class="tk" aria-hidden="true"><use href="#ticket"/></svg></li>
+          <li class="on">土<svg class="tk" aria-hidden="true"><use href="#ticket"/></svg></li>
+          <li>日</li>
+        </ul>
+        <figcaption>この条件なら、増えるのは多くても<strong>週 <span class="num">3</span> 時間</strong>です。いつ使うかは本人が選べて、月曜に元の回数へ戻ります。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-scene">
+    <div class="wrap">
+      <h2 id="h-scene">こんなとき、どう動くか</h2>
+
+      <article class="scene">
+        <div class="scene-text">
+          <h3>条件の中のとき</h3>
+          <p>待ち時間はありません。お父さんは、手が空いたときにLINEを見るだけです。</p>
+        </div>
+        <div class="talks">
+          <div class="screen">
+            <p class="who">本人の画面</p>
+            <p class="press">1時間使う</p>
+            <p class="result">OK。21時まで。<br>今週はあと2回</p>
+          </div>
+          <div class="line">
+            <p class="who">お父さんのLINE</p>
+            <p class="bubble">友だちとのゲームで、20時から21時まで使います。今週はあと2回です。返事はいりません。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="scene">
+        <div class="scene-text">
+          <h3>条件を超えるとき</h3>
+          <p>2時間やりたい、今週の回数を使い切った、というときは、お父さんにボタンで聞きます。電話はいりません。</p>
+          <p>聞けるのは1日1回です。30分返事がなければ「今日はなし」になります。返事を待っている間も、条件の中の時間なら使えます。</p>
+        </div>
+        <div class="talks">
+          <div class="screen">
+            <p class="who">本人の画面</p>
+            <p class="press">お父さんに聞く</p>
+            <p class="result wait-r">返事を待っています</p>
+          </div>
+          <div class="line">
+            <p class="who">お父さんのLINE</p>
+            <p class="bubble">友だちとのゲームで、2時間使いたいそうです。</p>
+            <p class="replies"><span>OK</span><span>今日はなし</span></p>
+          </div>
+          <div class="screen answer">
+            <p class="who">本人の画面</p>
+            <p class="result">お父さんからOKが出ました</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="scene">
+        <div class="scene-text">
+          <h3>「ごはんを先に食べたい」とき</h3>
+          <p>使う時間は増えないので、延長ではありません。順番を入れ替えるだけなら、お母さんと本人で決めて大丈夫です。</p>
+        </div>
+        <div class="swap" role="img" aria-label="ゲームのあとにごはん、という順番を、ごはんのあとにゲームへ入れ替える。使う時間は同じ">
+          <div class="swap-row"><span class="game">ゲーム</span><span class="meal">ごはん</span></div>
+          <svg viewBox="0 0 64 28" class="swap-arrow" aria-hidden="true"><path d="M20 3v18m0 0-6-6m6 6 6-6M44 25V7m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="swap-row"><span class="meal">ごはん</span><span class="game">ゲーム</span></div>
+          <p>ゲームの時間は同じ</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band tint" aria-labelledby="h-frame">
+    <div class="wrap">
+      <h2 id="h-frame">ファミリーリンクは、そのまま使う</h2>
+      <p class="body">ファミリーリンクが「絶対に超えられない上限」を守り、アプリがその内側の約束を管理します。アプリからスマホの時間を延ばすことはできません。</p>
+      <figure class="day">
+        <div class="bar">
+          <span class="usual">普段の時間</span>
+          <span class="extra">急な誘い<br>1回分</span>
+          <span class="shut">使えない</span>
+        </div>
+        <div class="keys">
+          <p class="k-app"><strong>アプリが管理する</strong>急な誘いの1回分を、使ってよいかどうか</p>
+          <p class="k-link"><strong>ファミリーリンクが止める</strong>1日の上限と、夜の終わりの時刻</p>
+        </div>
+      </figure>
+      <p class="body">このために、お父さんに一度だけ設定を変えてもらいます。1日の上限を「普段の時間＋1回分」に、夜に使えなくなる時刻を、条件の終わりの時刻に合わせます。</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-why">
+    <div class="wrap">
+      <h2 id="h-why">この形にした理由</h2>
+      <dl class="why">
+        <div><dt>急な予定は、前もって申請できない</dt><dd>友だちからの誘いは当日に来ます。予定を先に出してもらう方法では間に合いません。先に決めておけるのは、予定ではなく条件のほうです。</dd></div>
+        <div><dt>その場の話し合いを減らしたい</dt><dd>急いでいるときに一から相談するのは、全員にとって大変です。答えを先に決めておけば、本人は見通しを持てて、お母さんがその場で判断する必要もなくなります。</dd></div>
+        <div><dt>いつ聞いても、同じ答えが返る</dt><dd>アプリは、決めた条件と照らし合わせるだけです。AIも、その日の気分も入りません。</dd></div>
+        <div><dt>カードにもパスワードにも触れない</dt><dd>先生はファミリーグループに入りません。ファミリーリンクの管理は、これまでどおりお父さんだけです。</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-role">
+    <div class="wrap">
+      <h2 id="h-role">それぞれがすること</h2>
+      <table class="roles">
+        <thead><tr><th scope="col">だれが</th><th scope="col">始める前に一度</th><th scope="col">始まってから</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">お父さん</th><td data-h="始める前に一度">条件を承認する。ファミリーリンクの上限を変える。LINEで友だち追加をする。</td><td data-h="始まってから">お知らせを見る。条件を超えるお願いが来たときだけ、ボタンで答える。</td></tr>
+          <tr><th scope="row">本人</th><td data-h="始める前に一度">条件を一緒に決める。アプリをホーム画面に置く。</td><td data-h="始まってから">誘われたらボタンを押す。終わりの時刻になったら、自分でやめる。</td></tr>
+          <tr><th scope="row">お母さん</th><td data-h="始める前に一度">条件を一緒に決める。</td><td data-h="始まってから">ごはんなどの順番を、本人と決める。延長の判断はしなくてよい。</td></tr>
+          <tr><th scope="row">先生</th><td data-h="始める前に一度">アプリと、お知らせ用のLINEアカウントを用意する。</td><td data-h="始まってから">アプリが正しく動くようにする。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band tint" aria-labelledby="h-limit">
+    <div class="wrap two">
+      <div>
+        <h2 id="h-limit">この仕組みでできないこと</h2>
+        <ul class="plain">
+          <li><strong>普段の時間が終わっても、自動では止まりません。</strong>1日の上限までは使えてしまうので、ボタンを押さずに使わないことは、本人との約束になります。</li>
+          <li><strong>回数を使い切った日は、すぐにはOKが出ません。</strong>お父さんに聞くか、また今度になります。</li>
+          <li><strong>2時間などの長い延長は、OKだけでは終わりません。</strong>お父さんがファミリーリンクで時間を足す必要があります。</li>
+        </ul>
+      </div>
+      <div>
+        <h2>始める前に</h2>
+        <h3>3人で決めること</h3>
+        <ul class="check">
+          <li>1回の長さ、1週間の回数、終わりの時刻</li>
+          <li>ゲームのほかに、どんな誘いを入れるか</li>
+          <li>いつまで試して、いつ見直すか</li>
+        </ul>
+        <h3>本人のスマホで確かめること</h3>
+        <ul class="check">
+          <li>アプリをホーム画面に置けるか</li>
+          <li>使える時間が終わったあとも、アプリを開けるか</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-qa">
+    <div class="wrap">
+      <h2 id="h-qa">よくありそうな質問</h2>
+      <div class="qa">
+        <details><summary>あとから条件を変えられますか</summary><p>変えられます。3人で話し、お父さんが承認すれば、次の日から新しい条件にできます。</p></details>
+        <details><summary>お父さんがLINEを見られない日はどうなりますか</summary><p>条件の中なら、そのまま使えます。条件を超えるお願いは、30分返事がなければ「今日はなし」になります。</p></details>
+        <details><summary>アプリはスマホの中身を見ますか</summary><p>見ません。残るのは、ボタンを押した日時と、使うと決めた時間だけです。LINEの会話やほかのアプリの使い方はわかりません。</p></details>
+        <details><summary>まちがえてボタンを押したら</summary><p>5分以内なら取り消せます。回数は元に戻り、お父さんのLINEにも取り消しのお知らせが届きます。</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2>試作品で流れを確かめる</h2>
+    <p>本人の画面とお父さんのLINEを、1つのページで動かせます。試作品なので、LINEは実際には送られず、スマホの時間も延びません。</p>
+    <p><a class="btn" href="../app/">試作品を開く</a></p>
+  </div>
+</footer>
+</body>
+</html>

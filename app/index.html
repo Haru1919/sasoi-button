@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>さそいボタン 試作品</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="友達から急にゲームに誘われたとき、約束した条件の中ならその場で使えるようになるボタンの試作品。本人のスマホ画面と、お父さんのLINEに届く知らせの見本を並べて、場面を変えながら試せる。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-tab="son">
+<header class="top">
+  <h1>さそいボタン<span class="tag">試作品</span></h1>
+  <p class="lead">友達に急に誘われたとき、約束した条件の中なら、その場で使えるようになるボタンです。</p>
+  <p class="note">試作品なので、LINEは実際には送られず、スマホの時間も延びません。数字はすべて例です。</p>
+  <a href="../about/">仕組みの説明を読む</a>
+</header>
+
+<main class="stage">
+  <section class="bench" aria-labelledby="bench-title">
+    <h2 id="bench-title">場面をえらぶ</h2>
+    <div class="scenes" role="group" aria-labelledby="bench-title">
+      <button type="button" data-scene="early">18:30に<br>誘いが来た</button>
+      <button type="button" data-scene="late">20:30に<br>誘いが来た</button>
+      <button type="button" data-scene="empty">今週の回数を<br>使い切った</button>
+    </div>
+    <div class="clock-row" role="group" aria-label="時計を進める">
+      <p class="bench-clock">いま <span class="num" id="bench-clock"></span></p>
+      <button type="button" data-advance="10">10分進める</button>
+      <button type="button" data-advance="30">30分進める</button>
+      <button type="button" data-reset>最初に戻す</button>
+    </div>
+  </section>
+
+  <div class="tabs" role="group" aria-label="見る画面">
+    <button type="button" data-tab-to="son">本人のスマホ</button>
+    <button type="button" data-tab-to="father">お父さんのLINE<span class="badge num" id="unread" hidden></span></button>
+  </div>
+
+  <section class="panel son" aria-labelledby="son-title">
+    <h2 class="panel-title" id="son-title">本人のスマホ</h2>
+    <div class="phone">
+      <div id="son-top"></div>
+      <div id="son-main"></div>
+      <details class="meal">
+        <summary>ごはんを先に食べたいときは</summary>
+        <p>順番を入れ替えるだけで、使う時間は増えません。お父さんへの連絡はいらず、回数も減りません。家の人にこれを見せて、その場で決めます。</p>
+        <p class="meal-card">ごはんを先に食べて、<br>そのあと友達と遊びたいです。<br>使う時間は増えません。</p>
+      </details>
+      <div id="son-log"></div>
+    </div>
+  </section>
+
+  <section class="panel father" aria-labelledby="father-title">
+    <h2 class="panel-title" id="father-title">お父さんのLINE<span class="tag tag-small">見本</span></h2>
+    <div class="phone talk">
+      <p class="talk-name" id="talk-name">さそいボタン</p>
+      <ol class="talk-list" id="father-list" aria-label="届いた知らせ"></ol>
+    </div>
+  </section>
+
+  <section class="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title">3人で決める条件</h2>
+    <p>ここを変えると、ボタンの答えも変わります。場面は最初に戻ります。</p>
+    <div id="rules-list"></div>
+  </section>
+</main>
+<p class="sr-only" role="status" id="live"></p>
+
+<script src="rules.js"></script>
+<script src="texts.js"></script>
+<script src="dom.js"></script>
+<script src="views.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
