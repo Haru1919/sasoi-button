@@ -6,7 +6,7 @@
   const DAY = 24 * 60;
   const NOTE_LIMIT = 100;
 
-  const DEFAULT_RULES = Object.freeze({ base: 45 * 60, minutes: 60, perWeek: 5, wait: 30 });
+  const DEFAULT_RULES = Object.freeze({ base: 42 * 60, minutes: 30, perWeek: 5, wait: 60 });
   const RULE_RANGE = Object.freeze({
     base: { min: 20 * 60, max: 70 * 60 },
     minutes: { min: 30, max: 120 },

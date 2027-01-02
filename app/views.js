@@ -110,8 +110,8 @@
   const replyArea = (status, actions) => (status !== 'waiting'
     ? el('p', { class: 'reply-result' }, T.requestResult(status))
     : el('div', { class: 'reply' },
-      el('button', { type: 'button', 'data-key': 'reply-ok', onclick: () => actions.answer('ok') }, '足したのでOK'),
-      el('button', { type: 'button', 'data-key': 'reply-no', onclick: () => actions.answer('no') }, '今日はなし')));
+      el('button', { type: 'button', 'data-key': 'reply-ok', onclick: () => actions.answer('ok') }, 'OK'),
+      el('button', { type: 'button', 'data-key': 'reply-no', onclick: () => actions.answer('no') }, 'NO')));
 
   const fatherList = ({ state, freshId }, actions) => {
     if (!state.requests.length) return [el('li', { class: 'talk-empty' }, 'まだ申請はありません')];

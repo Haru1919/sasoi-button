@@ -3,9 +3,16 @@ const assert = require('node:assert/strict');
 const R = require('../app/rules.js');
 
 const at = (h, m = 0) => h * 60 + m;
-const base = (over = {}) => ({ ...R.initialState(), now: at(18, 30), ...over });
+const RULES = { base: 45 * 60, minutes: 60, perWeek: 5, wait: 30 };
+const base = (over = {}) => ({ ...R.initialState(), now: at(18, 30), rules: RULES, ...over });
 const HOUR = { minutes: 60, note: '' };
 const TWO_HOURS = { minutes: 120, note: '友達と大会に出るため' };
+
+test('はじめの条件は、本番と同じ1日6時間・30分・週5回・1時間待ち', () => {
+  const { rules } = R.initialState();
+  assert.deepEqual({ ...rules }, { base: 7 * 6 * 60, minutes: 30, perWeek: 5, wait: 60 });
+  assert.equal(R.span(R.weeklyTotal(rules)), '44時間30分');
+});
 
 test('約束の中なら、理由なしで申請できる', () => {
   assert.equal(R.decide(base(), 60).type, 'normal');

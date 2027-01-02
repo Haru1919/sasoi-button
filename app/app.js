@@ -122,7 +122,7 @@
     openMore: () => update({ isMoreOpen: true }, { focusKey: 'form' }),
     ask: sendRequest,
     answer: (reply) => update({ state: R.answer(model.state, reply) }, {
-      message: reply === 'ok' ? 'OKと返事しました。本人の画面に出ます。' : '今日はなしと返事しました。本人の画面に出ます。',
+      message: reply === 'ok' ? 'OKと返事しました。本人の画面に出ます。' : 'NOと返事しました。本人の画面に出ます。',
     }),
     setRule: (name, value) => {
       const { rules } = R.setRule(model.state, name, value);

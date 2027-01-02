@@ -13,7 +13,7 @@
   const RESULT_TEXT = {
     waiting: '返事を待っています',
     ok: 'OKと返事しました',
-    no: '「今日はなし」と返事しました',
+    no: '「NO」と返事しました',
     expired: '時間内に返事がなく、今日は延長なしになりました',
   };
 
@@ -36,7 +36,7 @@
     title: request.kind === 'normal' ? '延長の申請' : '特別なお願い',
     lines: [
       ...headLines(request, rules),
-      `OKのときは、先にファミリーリンクで${R.span(request.minutes)}を足してから、下の「足したのでOK」を押してください。`,
+      `OKのときは、先にファミリーリンクで${R.span(request.minutes)}を足してから、「OK」を押してください。`,
       `${R.clock(request.at + rules.wait)}までに返事がなければ、今日は延長なしになります。`,
     ],
   });

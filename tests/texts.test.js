@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const R = require('../app/rules.js');
 const T = require('../app/texts.js');
 
-const state = (over = {}) => ({ ...R.initialState(), ...over });
+const state = (over = {}) => ({ ...R.initialState(), rules: { base: 45 * 60, minutes: 60, perWeek: 5, wait: 30 }, ...over });
 const lastText = (s) => T.fatherMessage(R.latest(s), s.rules).lines.join('\n');
 
 test('申請のLINEには、長さ・今週の何回目か・返事の締め切りが入る', () => {

@@ -100,6 +100,7 @@ strong { font-weight: 900; }
 .no-ok::before { left: 100%; top: calc((100% - var(--gap)) / 4); width: var(--gap); }
 .no-ok::before { border-top: var(--stroke) dashed var(--ink); }
 .no-ok::after { right: -15px; top: calc((100% - var(--gap)) / 4 - 4px); transform: rotate(135deg); }
+.mom { display: grid; gap: 4px; margin-top: 24px; padding: 14px 16px; border: var(--line); border-radius: 10px; background: var(--ok); color: var(--ok-ink); }
 .after { margin-top: 24px; }
 
 /* 節 */
@@ -110,7 +111,7 @@ strong { font-weight: 900; }
 
 /* 3つの段階 */
 .stages { display: grid; gap: 28px; margin-top: 28px; }
-.hours svg { display: block; width: 100%; max-width: 460px; height: auto; }
+.hours svg { display: block; width: 100%; max-width: 320px; height: auto; }
 .h-usual, .h-extra { fill: var(--surface-2); stroke: var(--edge); stroke-width: 1.5; }
 .h-extra { fill: var(--main); }
 .hours figcaption { margin-top: 12px; color: var(--ink-soft); }
